@@ -1,0 +1,27 @@
+CREATE USER 'bob'@'localhost' IDENTIFIED BY 'booboo';
+GRANT ALL ON Comp3975DB.* TO 'bob'@'localhost';
+GRANT SELECT ON Comp3975DB.vehicles TO 'bob'@'localhost';
+GRANT USAGE ON *.* TO 'bob'@'localhost' WITH MAX_QUERIES_PER_HOUR 90;
+
+"INSERT INTO $TableName " .
+                    "(name, email, subscribe_date) VALUES " .
+                    "('$SubscriberName', '$SubscriberEmail', '$SubscriberDate')";
+
+
+while ($Row = mysqli_fetch_array($QueryResult, MYSQLI_ASSOC)) {
+            echo "<tr><td>{$Row['subscriberID']}</td>";
+            echo "<td>{$Row['name']}</td>";
+            echo "<td>{$Row['email']}</td>";
+            echo "<td>{$Row['subscribe_date']}</td>";
+            echo "<td>{$Row['confirmed_date']}</td></tr>\n";
+          };
+
+          vs
+
+while ($Row = mysqli_fetch_array($QueryResult, MYSQLI_NUM)) {
+               echo "<tr><td>{$Row[0]}</td>";
+               echo "<td>{$Row[1]}</td>";
+               echo "<td>{$Row[2]}</td>";
+               echo "<td>{$Row[3]}</td>";
+               echo "<td>{$Row[4]}</td></tr>\n";
+          };

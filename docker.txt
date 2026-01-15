@@ -1,0 +1,87 @@
+pwd : 현재 터미널 경로
+
+http://localhost:8080/wp-admin/
+
+//download MySQL (mariadb) and expose port 3306 as port 3333 so that it is accessible from host computer
+docker run -p 3333:3306 --name maria -e MYSQL_ROOT_PASSWORD=secret -d mariadb:10.7.3
+
+// download and install nginx web server
+// --rm automatically clean up the container and remove the file system when the container exits
+docker run --rm -p 8888:80 nginx:1.13-alpine
+
+// share nginx web server default folder with host computer
+docker run -p 8888:80 -v d:\bingo:/usr/share/nginx/html nginx:1.13-alpine
+
+docker compose up
+
+
+
+touch hello.html
+docker run -p 8888:80 -v /Users/mskim/workspace/comp3975/week02/wordpress:/usr/share/nginx/html nginx:1.13-alpine
+
+
+//versions of docker
+docker version
+//docker processes that are currently running
+docker ps
+//list of all existing containers
+docker ps -a
+
+// list downloaded images
+docker images
+
+// delete image
+docker rmi <id>
+
+display logs produced by container-id = 878
+docker logs <id>
+
+// Run bash inside a container
+docker exec -it <names> bash
+해서 컨테이너 들어가면
+mysql -u root -p"secret"
+그러면 show databases;같은 명령어 사용가능 나갈땐 exit
+
+// Remove the container
+docker rm <id>
+
+// copy files in the current folder to /usr/html inside container-id = 878
+docker cp . maria:/dev
+
+// list created volumes
+docker volume ls
+
+// remove volume
+docker volume rm -f <volume name>
+
+// list created networks
+docker network ls
+
+// build service described in file named docker-compose.yml
+docker compose up
+// tear down service described in file named docker-compose.yml
+docker compose down
+
+// start or stop container
+docker stop <id>
+docker start <id>
+
+// Delete all volumes
+docker volum prune
+// Delete all un-needed networks
+docker network prune
+
+// inspect volume with id = sqlsystem
+docker volume inspect sqlsystem
+
+//
+docker volume rm -f sqlsystem
+
+//
+docker network rm my-network
+
+// Inspect image metadata
+docker image inspect <img id>
+
+// show how your Docker CLI communicates with a Docker daemon
+docker context ls
