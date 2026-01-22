@@ -1,0 +1,42 @@
+Download the Ollama installer from https://www.ollama.com/download.
+
+Once you have installed Ollama, run these commands from a terminal window:
+
+ollama pull phi3:latest
+ollama list
+ollama show phi3:latest
+
+In a suitable working directory, create a folder named PhpAI with the following terminal window command:
+
+mkdir PhpAI
+
+Change into the newly created folder with:
+
+cd PhpAI
+
+Using Composer, install the theodo-group/llphant package by running this command:
+
+composer require theodo-group/llphant
+
+하고
+
+index.php 에서
+<?php
+require_once 'vendor/autoload.php';
+
+use LLPhant\OllamaConfig;
+use LLPhant\Chat\OllamaChat;  
+ 
+$config = new OllamaConfig();
+$config->model = 'phi3'; 
+ 
+$chat = new OllamaChat($config); 
+ 
+$chat->setSystemMessage('You are a helpful assistant who knows about world geography.'); 
+ 
+$response = $chat->generateText('what is the most last name in korea?');  
+ 
+echo $response;
+?>
+
+추가하고 php 실행

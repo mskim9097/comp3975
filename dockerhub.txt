@@ -1,0 +1,34 @@
+In the following instructions, 
+assume that username on Docker Hub is snoopy and 
+that there is a repository in Docker Hub named toon.
+
+Download & extract docker-hub-zodiac.zip into your working directory.
+
+
+**Push zodiac image to docker hub**
+
+### Build Image from Dockerfile
+Replace *snoopy* with your Docker Hub *username*.
+docker build -t mskim9097/zodiac:1.0.01 .
+
+### Run image locally by starting a conatiner
+Replace *snoopy* with your Docker Hub *username*.
+docker run -d -p 7777:80 --name zodiac mskim9097/zodiac:1.0.01
+
+Test container locally in a browser
+http://localhost:7777
+
+Stop and remove container
+docker rm -f zodiac
+
+Deploy container to docker hub
+docker login --username=mskim9097
+
+docker push mskim9097/zodiac:1.0.01
+
+Pull container from docker hub and run locally
+Delete the image that is on your computer.
+
+docker pull mskim9097/zodiac:1.0.01
+docker run -d -p 8877:80 mskim9097/zodiac:1.0.01
+http://localhost:8877

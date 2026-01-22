@@ -1,0 +1,24 @@
+
+
+azure 계정 생성
+
+
+src만 repo에 push
+
+app service->
+create web app ->
+subscription: Azure for Students
+recource group: create new -> zodiac-on-azure-RG
+name: zodiacmskim9097, turn-off switch for unique hostname
+publish: code
+runtime stack: php 8.4
+Region: Canada Central
+pricing plan: Free F1
+
+Deployment Center
+source: github
+기관 레포 브랜치 등등 입력
+세이브하고
+
+깃허브사이트 액션가면 디플로이중인거 보임
+수정한거 commit/push화면 바로 리디플로이됌
