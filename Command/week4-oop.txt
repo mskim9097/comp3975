@@ -1,0 +1,8 @@
+$man = new Man();
+
+$otherMan = clone $man;
+
+__Dir__
+__Line__
+__Method__
+__Class_
