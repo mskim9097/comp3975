@@ -1,0 +1,35 @@
+version: "3.8"
+
+services:
+  db:
+    image: mariadb:10.7.3
+    container_name: mariadb
+    environment:
+      MYSQL_DATABASE: school
+      MYSQL_USER: principal
+      MYSQL_PASSWORD: secret
+      MYSQL_ROOT_PASSWORD: root123
+    volumes:
+      - db_vol:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: always
+
+  website:
+    container_name: crudapp
+    build:
+      context: .
+    environment:
+      - MYSQL_DBHOST=db
+      - MYSQL_DBPORT=3306
+      - MYSQL_DBUSER=root
+      - MYSQL_DBPASS=root123
+      # - MYSQL_DBNAME=school
+    ports:
+      - 8080:80
+      - 8083:443
+    depends_on:
+      - db
+
+volumes:
+  crudapp:
+  db_vol:

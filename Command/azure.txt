@@ -22,3 +22,26 @@ source: github
 
 깃허브사이트 액션가면 디플로이중인거 보임
 수정한거 commit/push화면 바로 리디플로이됌
+
+
+zodiac-docker-image-RG
+zodiacmskim90977
+turn off switch
+container
+
+next database 클릭후 container탭 
+other container registries
+name = main
+public
+image and tag에 mskim9097/zodiac:1.0.01 추가
+startup command는 비워두기
+
+만들고나서
+잠깐 home가서 container 검색 후 container apps 접속
+여기서 여러개 만들수있음
+
+에러뜨면
+setting 
+
+
+
