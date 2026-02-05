@@ -1,0 +1,13 @@
+Important SQLite3 CLI command
+
+sqlite3 company.sqlite < db-dept-emp.sql
+sqlite3 database.sqlite
+.tables
+select * from movies;
+.open ex1.db
+.schema
+.schema tbl2
+.exit
+
+Reference: https://sqlite.org/cli.html
+
