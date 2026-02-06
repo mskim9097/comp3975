@@ -1,30 +1,14 @@
 <?php
 namespace Src\System;
+
 class DatabaseConnector {
     private $dbConnection = null;
+
     public function __construct() {
-        $host = getenv('DB_HOST');
-        $port = getenv('DB_PORT');
-        $db   = getenv('DB_DATABASE');
-        $user = getenv('DB_USERNAME');
-        $pass = getenv('DB_PASSWORD');
-        try {
-            $pdo = new \PDO("mysql:host=$host;port=$port;charset=utf8mb4", $user, $pass);
-            $pdo->exec("CREATE DATABASE IF NOT EXISTS `$db`");
-        } catch (\PDOException $e) {
-            die("DB ERROR: " . $e->getMessage());
-        }
-        try {
-            $this->dbConnection = new \PDO(
-                "mysql:host=$host;port=$port;charset=utf8mb4;dbname=$db",
-                $user,
-                $pass
-            );
-        } catch (\PDOException $e) {
-            exit($e->getMessage());
-        }
+        $this->dbConnection = new \SQLite3(__DIR__ . '/../../school1.db');
     }
-         public function getConnection() {
+
+    public function getConnection() {
         return $this->dbConnection;
     }
 }

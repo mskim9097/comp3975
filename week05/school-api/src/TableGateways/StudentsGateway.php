@@ -1,94 +1,88 @@
 <?php
 namespace Src\TableGateways;
+
 class StudentsGateway {
     private $db = null;
+
     public function __construct($db) {
-        $this->db = $db;
+        $this->db = $db; // SQLite3 object
     }
+
     public function findAll() {
-        $statement = "
-            SELECT 
-                id, firstname, lastname, school
-            FROM
-                students;
-        ";
-        try {
-            $statement = $this->db->query($statement);
-            $result = $statement->fetchAll(\PDO::FETCH_ASSOC);
-            return $result;
-        } catch (\PDOException $e) {
-            exit($e->getMessage());
+        $sql = "SELECT id, firstname, lastname, school FROM students;";
+        $res = $this->db->query($sql);
+
+        $rows = [];
+        while ($row = $res->fetchArray(\SQLITE3_ASSOC)) {
+            $rows[] = $row;
         }
+        return $rows;
     }
+
     public function find($id) {
-        $statement = "
-            SELECT 
-                id, firstname, lastname, school
-            FROM
-                students
-            WHERE id = ?;
-        ";
-        try {
-            $statement = $this->db->prepare($statement);
-            $statement->execute(array($id));
-            $result = $statement->fetchAll(\PDO::FETCH_ASSOC);
-            return $result;
-        } catch (\PDOException $e) {
-            exit($e->getMessage());
-        }    
+        $sql = "SELECT id, firstname, lastname, school FROM students WHERE id = :id;";
+        $stmt = $this->db->prepare($sql);
+        $stmt->bindValue(':id', (int)$id, \SQLITE3_INTEGER);
+
+        $res = $stmt->execute();
+
+        $rows = [];
+        while ($row = $res->fetchArray(\SQLITE3_ASSOC)) {
+            $rows[] = $row;
+        }
+        return $rows;
     }
+
     public function insert(Array $input) {
-        $statement = "
-            INSERT INTO students 
-                (firstname, lastname, school)
-            VALUES
-                (:firstname, :lastname, :school);
-        ";
-        try {
-            $statement = $this->db->prepare($statement);
-            $statement->execute(array(
-                'firstname' => $input['firstname'],
-                'lastname'  => $input['lastname'],
-                'school' => $input['school'] ?? null,
-            ));
-            return $statement->rowCount();
-        } catch (\PDOException $e) {
-            exit($e->getMessage());
-        }    
+        $sql = "INSERT INTO students (firstname, lastname, school)
+                VALUES (:firstname, :lastname, :school);";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->bindValue(':firstname', $input['firstname'], \SQLITE3_TEXT);
+        $stmt->bindValue(':lastname',  $input['lastname'],  \SQLITE3_TEXT);
+        $stmt->bindValue(':school',    $input['school'] ?? null, \SQLITE3_TEXT);
+
+        $result = $stmt->execute();
+        if ($result === false) {
+            return 0;
+        }
+
+        // SQLite3 doesn't have rowCount like PDO; return 1 if insert succeeded
+        return 1;
     }
+
     public function update($id, Array $input) {
-        $statement = "
-            UPDATE students
-            SET 
-                firstname = :firstname,
-                lastname  = :lastname,
-                school = :school
-            WHERE id = :id;
-        ";
-        try {
-            $statement = $this->db->prepare($statement);
-            $statement->execute(array(
-                'id' => (int) $id,
-                'firstname' => $input['firstname'],
-                'lastname'  => $input['lastname'],
-                'school' => $input['school'] ?? null,
-            ));
-            return $statement->rowCount();
-        } catch (\PDOException $e) {
-            exit($e->getMessage());
-        }    
+        $sql = "UPDATE students
+                SET firstname = :firstname,
+                    lastname  = :lastname,
+                    school    = :school
+                WHERE id = :id;";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->bindValue(':id', (int)$id, \SQLITE3_INTEGER);
+        $stmt->bindValue(':firstname', $input['firstname'], \SQLITE3_TEXT);
+        $stmt->bindValue(':lastname',  $input['lastname'],  \SQLITE3_TEXT);
+        $stmt->bindValue(':school',    $input['school'] ?? null, \SQLITE3_TEXT);
+
+        $result = $stmt->execute();
+        if ($result === false) {
+            return 0;
+        }
+
+        // return how many rows were changed
+        return $this->db->changes();
     }
+
     public function delete($id) {
-        $statement = "
-            DELETE FROM students
-            WHERE id = :id;
-        ";
-        try {
-            $statement = $this->db->prepare($statement);
-            $statement->execute(array('id' => $id));
-            return $statement->rowCount();
-        } catch (\PDOException $e) {
-            exit($e->getMessage());
-        }    
+        $sql = "DELETE FROM students WHERE id = :id;";
+        $stmt = $this->db->prepare($sql);
+        $stmt->bindValue(':id', (int)$id, \SQLITE3_INTEGER);
+
+        $result = $stmt->execute();
+        if ($result === false) {
+            return 0;
+        }
+
+        return $this->db->changes();
     }
 }

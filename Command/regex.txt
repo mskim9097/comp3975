@@ -1,0 +1,39 @@
+###-###-####
+^[0-9]{3}\-[0-9]{3}\-[0-9]{4}$
+^\d{3}\-\d{3}\-\d{4}$
+
+harry@blue.ca
+
+^[a-zA-Z0-9]{1,}@[a-zA-Z0-9]+\.[a-zA-Z]{2,}$
+
+^[a-zA-Z][0-9][a-zA-Z] ?[0-9][a-zA-Z][0-9]$
+
+Canada Postal Code
+Example: V6B 3H6
+
+^[a-zA-Z]\d[a-zA-Z] ?\d[a-zA-Z]\d$
+
+BC Phone Number
+Example: +1 604 123 4567
+
+Allowed area codes: 604, 236, 778, 250
+
+^\+[1] ?((604)|(236)|(778)|(250)) ?\d{3} ?\d{4}$
+
+BCIT ID Number
+Example: A01234567
+
+^A0[0-9]{7}$
+
+URL
+Examples: https://www.sfu.ca , https://sfu.ca , http://example.com
+
+^http[s]?:\/\/(\w*\.)?\w[^7]*\.\w{2,10}$
+^(http)|(https):\/\/[a-zA-Z0-9]+\.[a-zA-Z]{2,}$ << not good
+
+Assumption: top-level-domain does not exceed 10 chars
+
+^[ABC]{3}$
+AAA AAB AAC ... CCA CCB CCC
+
+^[^ABC]{3}$

@@ -1,5 +1,8 @@
 <?php
 require "../bootstrap.php";
+require __DIR__ . "/../src/TableGateways/StudentsGateway.php";
+require __DIR__ . "/../src/Controller/StudentsController.php";
+
 use Src\Controller\StudentsController;
 
 header("Access-Control-Allow-Origin: *");
