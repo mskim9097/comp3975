@@ -1,0 +1,20 @@
+composer create-project laravel/laravel laravel-intro
+{{-- ..... --}} << for comment
+<!-- --> 랑 차이점????
+
+php artisan serve --port 8888
+
+
+$s1 = new \App\Models\Student();
+$s1->FirstName='Ann';
+$s1->LastName='Fox';
+$s1->School='Business';
+$s1->save();
+
+$s2 = new \App\Models\Student();
+$s2->FirstName='Tom';
+$s2->LastName='Lee';
+$s2->School='Mining';
+$s2->save();
+
+\App\Models\Student::all();
